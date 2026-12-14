@@ -4,7 +4,7 @@ gemspec
 group :development, :test do
   gem 'bundler-audit', '~> 0.9'
   gem 'byebug', '~> 13.0.0'
-  gem 'guard', '~> 2.20'
+  gem 'guard', '~> 2.21'
   gem 'guard-rspec', '~> 4.7'
   gem 'rake', '~> 13.4.2'
   gem 'rspec', '~> 3.10'
