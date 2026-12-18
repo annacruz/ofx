@@ -5,7 +5,7 @@
 
 A simple OFX (Open Financial Exchange) parser built on top of Nokogiri. Supports OFX 1.x (SGML) and 2.x (XML); see [Supported OFX versions](#supported-ofx-versions) below.
 
-Requires Ruby 3.1 or newer.
+Requires Ruby 3.3 or newer.
 
 ## Disclaimer
 
@@ -23,6 +23,20 @@ OFX("file.ofx") do
 end
 ```
 
+`OFX()` accepts any of:
+
+- a path to an existing file
+- an IO object (anything that responds to `read`)
+- a string with the raw OFX content
+
+URL strings are not downloaded. Download the content yourself and pass it in:
+
+```ruby
+require "net/http"
+
+OFX(Net::HTTP.get(URI("https://example.com/statement.ofx")))
+```
+
 Invalid files will raise an `OFX::UnsupportedFileError`.
 
 ## Supported OFX versions
@@ -33,7 +47,7 @@ statements; investment statements and other OFX aggregates are not supported.
 
 ## Development
 
-Install the dependencies and run the test suite:
+Development dependencies (RSpec, Guard, RuboCop, ...) are declared in the `Gemfile`; the gemspec only lists what the gem needs at runtime. Install the dependencies and run the test suite:
 
 ```sh
 bundle install
@@ -50,6 +64,12 @@ Run the code-quality checks with:
 
 ```sh
 bundle exec rubocop
+```
+
+Check the locked dependencies against the Ruby advisory database with:
+
+```sh
+bundle exec bundler-audit check --update
 ```
 
 ## Creator
