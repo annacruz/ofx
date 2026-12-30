@@ -26,7 +26,7 @@ Gem::Specification.new do |s|
   s.metadata      = { 'rubygems_mfa_required' => 'true' }
   s.required_ruby_version = '>= 3.3.0'
 
-  s.add_dependency 'nokogiri', '>= 1.13.1', '< 1.20'
+  s.add_dependency 'nokogiri', '>= 1.13.1', '< 1.21'
   s.add_dependency 'bigdecimal'
   s.add_dependency 'erb', '>= 4.0.4', '< 6.2.0'
   s.add_dependency 'nkf'
